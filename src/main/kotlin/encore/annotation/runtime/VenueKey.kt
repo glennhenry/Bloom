@@ -1,8 +1,8 @@
 package encore.annotation.runtime
 
-import encore.EncoreConfig
 import bloom.core.config.CustomConfig
 import bloom.core.config.SecretConfig
+import encore.EncoreConfig
 
 /**
  * Used to annotate [EncoreConfig], [CustomConfig], and [SecretConfig]

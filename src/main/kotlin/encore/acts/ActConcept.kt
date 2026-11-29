@@ -1,7 +1,7 @@
 package encore.acts
 
-import encore.acts.choreo.BasicChoreography
 import bloom.core.mongo.collection.UserId
+import encore.acts.choreo.BasicChoreography
 
 /**
  * Marker interface representing the input for a stage act.

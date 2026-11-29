@@ -1,21 +1,17 @@
 package projectTest.repo
 
 import TestCollections
+import bloom.kpop.cafe.topic.LatestPostInfo
+import bloom.kpop.cafe.topic.MongoTopicRepository
+import bloom.kpop.cafe.topic.Topic
 import encore.datastore.DocumentNotFoundException
 import encore.utils.identifier.shortUuid
+import encore.utils.randomString
 import initMongo
 import io.ktor.util.date.*
 import kotlinx.coroutines.test.runTest
-import bloom.kpop.cafe.topic.MongoTopicRepository
-import bloom.kpop.cafe.topic.LatestPostInfo
-import bloom.kpop.cafe.topic.Topic
-import encore.utils.randomString
 import testUtils.assertDoesNotFailSuspend
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertNotNull
-import kotlin.test.assertTrue
+import kotlin.test.*
 
 /**
  * Test operations of [MongoTopicRepository].

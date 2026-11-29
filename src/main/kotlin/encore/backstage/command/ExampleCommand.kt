@@ -1,10 +1,10 @@
 package encore.backstage.command
 
+import bloom.core.context.ServerContext
 import encore.backstage.command.types.Argument
 import encore.backstage.command.types.ArgumentInputs
 import encore.backstage.command.types.ArgumentType
 import encore.backstage.command.types.CommandResult
-import bloom.core.context.ServerContext
 
 /**
  * An example implementation of command.

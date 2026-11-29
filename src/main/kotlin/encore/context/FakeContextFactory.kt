@@ -1,8 +1,8 @@
 package encore.context
 
+import bloom.core.context.ServerContext
 import encore.subunit.scope.ServerScope
 import kotlinx.coroutines.CoroutineScope
-import bloom.core.context.ServerContext
 
 /**
  * Fake implementation of [ContextFactory]

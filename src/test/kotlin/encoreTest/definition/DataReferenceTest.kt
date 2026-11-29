@@ -1,9 +1,9 @@
 package encoreTest.definition
 
-import encore.definition.FileDataLoader
-import encore.definition.DataReference
-import encore.definition.FileDataSource
 import encore.definition.DataDefinition
+import encore.definition.DataReference
+import encore.definition.FileDataLoader
+import encore.definition.FileDataSource
 import testUtils.assertDoesNotFail
 import java.io.File
 import kotlin.test.Test

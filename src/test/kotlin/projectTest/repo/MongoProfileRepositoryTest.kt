@@ -1,10 +1,10 @@
 package projectTest.repo
 
 import TestCollections
+import bloom.profile.model.Profile
+import bloom.profile.subunits.MongoProfileRepository
 import initMongo
 import kotlinx.coroutines.test.runTest
-import bloom.profile.subunits.MongoProfileRepository
-import bloom.profile.model.Profile
 import testUtils.assertDoesNotFailSuspend
 import testUtils.createProfile
 import kotlin.test.Test

@@ -1,6 +1,6 @@
 package bloom.core.devtools.dummy
 
-import bloom.RealUserCreationFactory
+import bloom.core.RealUserCreationFactory
 import bloom.core.mongo.collection.UserAccount
 import bloom.core.mongo.collection.UserId
 import bloom.profile.model.Profile

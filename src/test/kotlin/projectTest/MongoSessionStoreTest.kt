@@ -1,17 +1,13 @@
 package projectTest
 
 import TestCollections
-import encore.utils.identifier.Ids
-import initMongo
-import io.ktor.util.date.getTimeMillis
-import kotlinx.coroutines.test.runTest
 import bloom.auth.session.MongoSessionStore
 import bloom.auth.session.SessionStoreModel
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
+import encore.utils.identifier.Ids
+import initMongo
+import io.ktor.util.date.*
+import kotlinx.coroutines.test.runTest
+import kotlin.test.*
 import kotlin.time.Duration.Companion.seconds
 
 class MongoSessionStoreTest {

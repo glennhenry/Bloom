@@ -1,12 +1,12 @@
 package encore.backstage.command
 
+import bloom.core.context.ServerContext
 import encore.backstage.command.types.ArgumentInputs
 import encore.backstage.command.types.CommandRequest
 import encore.backstage.command.types.CommandResult
 import encore.backstage.command.types.ensureIds
 import encore.fancam.Fancam
 import encore.fancam.Tags
-import bloom.core.context.ServerContext
 
 /**
  * Dispatch and execute server registered commands.

@@ -1,7 +1,7 @@
 package encore.acts
 
-import bloom.core.mongo.collection.UserId
 import bloom.core.mongo.collection.ServerId
+import bloom.core.mongo.collection.UserId
 import kotlinx.coroutines.CoroutineScope
 
 /**

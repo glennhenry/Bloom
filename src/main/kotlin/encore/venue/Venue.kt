@@ -1,11 +1,11 @@
 package encore.venue
 
+import bloom.core.config.CustomConfig
+import bloom.core.config.SecretConfig
 import encore.EncoreConfig
 import encore.annotation.runtime.VenueKey
 import encore.fancam.Fancam
 import encore.fancam.Tags
-import bloom.core.config.CustomConfig
-import bloom.core.config.SecretConfig
 import java.io.File
 
 /**

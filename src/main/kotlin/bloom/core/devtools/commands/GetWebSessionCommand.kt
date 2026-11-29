@@ -1,13 +1,13 @@
 package bloom.core.devtools.commands
 
 import bloom.core.context.ServerContext
-import detailedDateFormatter
 import encore.backstage.command.Command
 import encore.backstage.command.types.Argument
 import encore.backstage.command.types.ArgumentInputs
 import encore.backstage.command.types.ArgumentType
 import encore.backstage.command.types.CommandResult
 import encore.time.TimeCenter
+import encore.time.detailedDateFormatter
 
 /**
  * Command to get the details of web session by its token.

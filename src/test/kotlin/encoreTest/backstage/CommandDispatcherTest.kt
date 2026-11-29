@@ -1,11 +1,11 @@
 package encoreTest.backstage
 
+import bloom.core.context.ServerContext
 import encore.backstage.command.Command
 import encore.backstage.command.CommandDispatcher
 import encore.backstage.command.ExampleCommand
 import encore.backstage.command.types.*
 import kotlinx.coroutines.test.runTest
-import bloom.core.context.ServerContext
 import testUtils.TestFancam
 import testUtils.assertDoesNotFail
 import kotlin.test.*

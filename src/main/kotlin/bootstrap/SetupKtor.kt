@@ -1,13 +1,9 @@
 package bootstrap
 
-import com.mongodb.ConnectionString
 import com.mongodb.MongoClientSettings
-import com.mongodb.kotlin.client.coroutine.MongoClient
-import com.mongodb.kotlin.client.coroutine.MongoDatabase
 import encore.fancam.Fancam
 import encore.fancam.Tags
 import encore.fancam.formatter.colorizeSegmentFg
-import encore.fancam.impl.FancamTemplate
 import encore.route.colorizeHttpMethod
 import encore.route.guard.GuardResult
 import encore.route.guard.SecurityGuard
@@ -26,12 +22,10 @@ import io.ktor.server.plugins.doublereceive.*
 import io.ktor.server.plugins.statuspages.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
-import io.ktor.server.thymeleaf.Thymeleaf
+import io.ktor.server.thymeleaf.*
 import io.ktor.server.websocket.*
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
-import org.bson.Document
 import org.bson.codecs.configuration.CodecRegistries.fromProviders
 import org.bson.codecs.configuration.CodecRegistries.fromRegistries
 import org.bson.codecs.configuration.CodecRegistry
@@ -40,33 +34,27 @@ import org.thymeleaf.templateresolver.FileTemplateResolver
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Includes configuration for the framework.
- *
- * This contains a general, rarely changing setting for various components
- * including Ktor or the Encore framework itself.
+ * Configures Ktor.
  *
  * 1. Serialization utilities: [JSON].
- * 2. Logging capabilities via [Fancam].
- * 3. Configure CORS.
- * 4. Status pages for unhandled pages or internal server errors.
+ * 2. Configure CORS.
+ * 3. Status pages for unhandled pages or internal server errors.
+ * 4. Configure DoubleReceive.
+ * 4. Configure Thymeleaf.
  * 5. Configure WebSocket.
  * 6. Configure security.
  * 7. Install HTTP response interception.
- * 8. Initialize the Mongo database.
  *
  * @param module Configure advanced serialization settings, such as polymorphism,
  *               custom serializer, or sealed hierarchies. This is used for [Json]
  *               configuration.
  * @param security Configure API security with [SecurityGuard].
- * @return A pair of [MongoClient] and [MongoDatabase] for application usage.
  */
-suspend fun Application.installEncore(
-    fancam: FancamTemplate,
+fun Application.setupKtor(
     module: SerializersModule = SerializersModule { },
     security: SecurityGuard
-): Pair<MongoClient, MongoDatabase> {
+) {
     configureSerialization(module)
-    configureFancam(fancam)
     configureCors()
     configureStatusPages()
     configureDoubleReceive()
@@ -74,10 +62,8 @@ suspend fun Application.installEncore(
     configureWebSocket()
     configureSecurity(security)
     interceptResponse()
-    return configureDatabase()
 }
 
-@OptIn(ExperimentalSerializationApi::class)
 fun Application.configureSerialization(module: SerializersModule = SerializersModule { }) {
     val json = Json {
         serializersModule = module
@@ -91,29 +77,6 @@ fun Application.configureSerialization(module: SerializersModule = SerializersMo
         json(json)
     }
     JSON.initialize(json)
-}
-
-fun configureFancam(fancam: FancamTemplate) {
-    Fancam.initialize(fancam)
-    if (Venue.encore.devMode) {
-        Fancam.info(Tags.Startup) {
-            "Running server on ${
-                colorizeSegmentFg(
-                    33,
-                    "development mode"
-                )
-            } (developmentMode=true)"
-        }
-    } else {
-        Fancam.info(Tags.Startup) {
-            "Running server on ${
-                colorizeSegmentFg(
-                    130,
-                    "production mode"
-                )
-            } (developmentMode=false)"
-        }
-    }
 }
 
 fun Application.configureCors() {
@@ -212,21 +175,6 @@ val CodecRegistry: CodecRegistry = fromRegistries(
         KotlinSerializerCodecProvider()
     )
 )
-
-suspend fun configureDatabase(): Pair<MongoClient, MongoDatabase> {
-    val mongoc = MongoClient.create(
-        MongoClientSettings.builder()
-            .applyConnectionString(ConnectionString(Venue.encore.database.dbUrl))
-            .codecRegistry(CodecRegistry)
-            .build()
-    )
-    val testDb = mongoc.getDatabase("admin")
-    val commandResult = testDb.runCommand(Document("ping", 1))
-    Fancam.info(Tags.Startup) { "MongoDB connection successful: $commandResult" }
-    val db = mongoc.getDatabase(Venue.encore.database.dbName)
-        .withCodecRegistry(CodecRegistry)
-    return mongoc to db
-}
 
 fun Application.configureWebSocket() {
     install(WebSockets) {

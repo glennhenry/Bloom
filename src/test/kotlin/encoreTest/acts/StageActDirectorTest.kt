@@ -8,15 +8,12 @@ import encore.acts.template.*
 import encore.fancam.Fancam
 import encore.time.source.SystemTimeSource
 import io.ktor.utils.io.*
-import io.ktor.utils.io.CancellationException
-import io.ktor.utils.io.charsets.*
-import kotlinx.coroutines.*
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
-import kotlinx.io.Buffer
-import kotlinx.io.Sink
 import testUtils.TestFancam
 import testUtils.virtualTimeSource
 import kotlin.test.*

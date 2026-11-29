@@ -1,11 +1,11 @@
 package projectTest
 
-import kotlinx.coroutines.test.runTest
 import bloom.activity.ActivityReceiver
 import bloom.activity.ActivitySubunit
 import bloom.activity.model.Activity
 import bloom.activity.model.ActivitySource
 import bloom.kpop.cafe.CafeActivity
+import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

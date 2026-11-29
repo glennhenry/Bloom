@@ -1,5 +1,8 @@
 package encore.creation
 
+import bloom.core.mongo.collection.UserId
+import bloom.profile.subunits.BlankProfileRepository
+import bloom.profile.subunits.ProfileRepository
 import encore.datastore.BlankDataStore
 import encore.datastore.DataStore
 import encore.fancam.Fancam
@@ -7,9 +10,6 @@ import encore.fancam.Tags
 import encore.subunit.Subunit
 import encore.subunit.scope.ServerScope
 import encore.utils.types.isOk
-import bloom.profile.subunits.BlankProfileRepository
-import bloom.profile.subunits.ProfileRepository
-import bloom.core.mongo.collection.UserId
 
 /**
  * Server-scoped subunit responsible for user creation.

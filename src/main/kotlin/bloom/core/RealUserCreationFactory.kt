@@ -1,5 +1,6 @@
-package bloom
+package bloom.core
 
+import bloom.Globals
 import bloom.core.mongo.collection.UserAccount
 import bloom.core.mongo.collection.UserId
 import bloom.profile.model.*

@@ -14,10 +14,9 @@ import bloom.kpop.cafe.CafeRoutes
 import bloom.lobby.LobbyRoutes
 import bloom.lobby.activityFeed.FeedStringsLoader
 import bloom.profile.ProfileRoutes
-import bootstrap.acceptsTerminalInput
-import bootstrap.installEncore
-import bootstrap.logStartupInformation
-import bootstrap.shutdownHook
+import bootstrap.*
+import com.mongodb.ConnectionString
+import com.mongodb.MongoClientSettings
 import com.mongodb.kotlin.client.coroutine.MongoClient
 import com.mongodb.kotlin.client.coroutine.MongoDatabase
 import encore.EncoreIdentity
@@ -26,75 +25,98 @@ import encore.backstage.BackstageRoutes
 import encore.backstage.command.ExampleCommand
 import encore.backstage.command.core.*
 import encore.definition.DataReference
+import encore.fancam.Fancam
+import encore.fancam.Tags
+import encore.fancam.formatter.colorizeSegmentFg
 import encore.fancam.impl.OfficialFancam
 import encore.route.guard.DefaultSecurity
 import encore.subunit.scope.ServerScope
 import encore.time.TimeCenter
 import encore.time.source.SystemTimeSource
 import encore.venue.Venue
-import io.ktor.server.application.*
 import io.ktor.server.engine.*
 import io.ktor.server.netty.*
 import io.ktor.server.routing.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.modules.SerializersModule
-import java.text.SimpleDateFormat
+import org.bson.Document
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.concurrent.ConcurrentHashMap
 
 var runningSince: Long = 0
+val SystemTimezone: ZoneId = ZoneId.systemDefault()
 
-fun main() {
+/**
+ * Application entry point, includes Ktor and framework
+ * configuration, startup, and other setup.
+ */
+fun main() = runBlocking {
+    // read ENV and variables
     Venue.prepare()
 
     // override Ktor dev mode with the framework custom config
     System.setProperty("io.ktor.development", Venue.encore.devMode.toString())
 
-    embeddedServer(
-        factory = Netty,
-        host = Venue.encore.server.host,
-        port = Venue.encore.server.port,
-        watchPaths = listOf("classes")
-    ) { configureApplication() }.start(wait = true)
-}
-
-val SystemTimezone: ZoneId = ZoneId.systemDefault()
-val basicDateFormatter = SimpleDateFormat("HH:mm:ss")
-val preciseBasicDateFormatter = SimpleDateFormat("HH:mm:ss.SSS")
-val detailedDateFormatter = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
-val preciseDetailedDateFormatter = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS")
-
-/**
- * Main configuration and wiring code for the application.
- */
-suspend fun Application.configureApplication() {
     // install system time
     TimeCenter.update(source = SystemTimeSource())
 
     // configure fancam (logger)
     val fancam = OfficialFancam(Venue.encore.fancam)
+    Fancam.initialize(fancam)
+    if (Venue.encore.devMode) {
+        Fancam.info(Tags.Startup) {
+            "Running server on ${colorizeSegmentFg(33, "development mode")} (developmentMode=true)"
+        }
+    } else {
+        Fancam.info(Tags.Startup) {
+            "Running server on ${colorizeSegmentFg(130, "production mode")} (developmentMode=false)"
+        }
+    }
 
     // configure security
     val bannedAddresses = mutableSetOf<String>()
     val security = DefaultSecurity(bannedAddresses, TimeCenter.source)
-
-    // setup the framework
-    val (mongoc, db) = installEncore(
-        fancam = fancam,
-        module = SerializersModule { },
-        security = security
-    )
+    val (mongoc, mongoDatabase) = configureDatabase()
 
     // creates a coroutine scope for the app
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val serverSubunitScope = ServerScope
 
     // create server context
-    val serverContext = RealContextFactory(RuntimeMongoCollections, db)
+    val serverContext = RealContextFactory(RuntimeMongoCollections, mongoDatabase)
         .serverContext(appScope, serverSubunitScope)
+
+    // ephemeral token storage for /backstage entry
+    val backstageToken = ConcurrentHashMap<String, Long>()
+
+    // launch Ktor web server
+    embeddedServer(
+        factory = Netty,
+        host = Venue.encore.server.host,
+        port = Venue.encore.server.port,
+        watchPaths = listOf("classes")
+    ) {
+        setupKtor(
+            module = SerializersModule { },
+            security = security
+        )
+
+        // install routes
+        routing {
+            fileRoutes()
+            with(BackstageRoutes(serverContext, backstageToken)) { install() }
+            with(SiteRoutes(serverContext)) { install() }
+            with(LobbyRoutes(serverContext)) { install() }
+            with(AuthPageRoutes(serverContext)) { install() }
+            with(AuthApiRoutes(serverContext)) { install() }
+            with(CafeRoutes(serverContext)) { install() }
+            with(ProfileRoutes(serverContext)) { install() }
+        }
+    }.start()
 
     // initialize fancam's ws manager
     fancam.wsManager = serverContext.webSocketManager
@@ -103,29 +125,13 @@ suspend fun Application.configureApplication() {
     websocketHandlers(serverContext)
 
     // register commands
-    commandHandlers(fancam, serverContext, mongoc, db)
+    commandHandlers(fancam, serverContext, mongoc, mongoDatabase)
 
     // register activity receivers
     activityReceivers(serverContext)
 
     // register data definitions
     dataReference()
-
-    // configure routing
-    // ephemeral token storage for /backstage entry
-    val backstageToken = ConcurrentHashMap<String, Long>()
-
-    // install routes
-    routing {
-        fileRoutes()
-        with(BackstageRoutes(serverContext, backstageToken)) { install() }
-        with(SiteRoutes(serverContext)) { install() }
-        with(LobbyRoutes(serverContext)) { install() }
-        with(AuthPageRoutes(serverContext)) { install() }
-        with(AuthApiRoutes(serverContext)) { install() }
-        with(CafeRoutes(serverContext)) { install() }
-        with(ProfileRoutes(serverContext)) { install() }
-    }
 
     // log startup
     logStartupInformation()
@@ -140,6 +146,21 @@ suspend fun Application.configureApplication() {
 
     // install shutdown hook
     shutdownHook(appScope, serverSubunitScope, serverContext.subunits)
+}
+
+suspend fun configureDatabase(): Pair<MongoClient, MongoDatabase> {
+    val mongoc = MongoClient.create(
+        MongoClientSettings.builder()
+            .applyConnectionString(ConnectionString(Venue.encore.database.dbUrl))
+            .codecRegistry(CodecRegistry)
+            .build()
+    )
+    val testDb = mongoc.getDatabase("admin")
+    val commandResult = testDb.runCommand(Document("ping", 1))
+    Fancam.info(Tags.Startup) { "MongoDB connection successful: $commandResult" }
+    val db = mongoc.getDatabase(Venue.encore.database.dbName)
+        .withCodecRegistry(CodecRegistry)
+    return mongoc to db
 }
 
 fun websocketHandlers(serverContext: ServerContext) {

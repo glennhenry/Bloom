@@ -1,9 +1,9 @@
 package encore.account
 
-import encore.auth.AuthSubunit
-import encore.datastore.DocumentNotFoundException
 import bloom.core.mongo.collection.UserAccount
 import bloom.core.mongo.collection.UserId
+import encore.auth.AuthSubunit
+import encore.datastore.DocumentNotFoundException
 import encore.fancam.Fancam
 import encore.fancam.Tags
 import encore.subunit.Subunit

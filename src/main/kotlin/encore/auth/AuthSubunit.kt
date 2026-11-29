@@ -1,5 +1,6 @@
 package encore.auth
 
+import bloom.Globals
 import com.mongodb.MongoWriteException
 import com.toxicbakery.bcrypt.Bcrypt
 import encore.account.AccountSubunit
@@ -12,7 +13,6 @@ import encore.subunit.Subunit
 import encore.subunit.scope.ServerScope
 import encore.utils.types.Outcome
 import encore.utils.types.fold
-import bloom.Globals
 import kotlin.io.encoding.Base64
 
 /**
