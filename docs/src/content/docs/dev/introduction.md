@@ -122,7 +122,7 @@ For instance:
 
 Bloom K-pop is a fun thematic section that is developed for personal atttachment reasons.
 
-A separate profile option can be made for Bloom K-pop to avoid mixing K-pop terminology with the general profile.
+A separate profile called **passport** can be made for Bloom K-pop to avoid mixing K-pop terminology with the general profile. Like how passport is a document used to travel abroad, the K-pop passport is like user's identity on K-pop world.
 
 Example of K-pop integration with Bloom:
 

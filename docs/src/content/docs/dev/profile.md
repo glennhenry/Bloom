@@ -37,7 +37,7 @@ The profile contains various information:
 - Activity (private): platform-wide users activity such as posts created, comments, likes, quests completed, badges earned, achievements completed, etc.
 - Scrapbook (private): platform-wide bookmark of contents.
 - Statistics: platform-wide statistics about the users such as number of posts, comments, likes, completed polls, day streak, number of completed quests.
-- K-pop profile: available after participating in Bloom K-pop, contains my bias, favorite song, favorite era, started stanning at, what you like about them text field, etc.
+- K-pop profile (passport): available after participating in Bloom K-pop, contains my bias, favorite song, favorite era, started stanning at, what you like about them text field, etc.
 
 ### Profile Stats & Summary
 
