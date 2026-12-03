@@ -60,6 +60,8 @@ As of now, comments and child comments are fully text with likes/dislikes.
 
 News' images will probably be stored similarly like users' avatars — in one directory with each news' data referencing to the path. The images are stored in their own category, and the filename is a hash.
 
+There should be size restriction on news' images. They should be kept landscape, such as 16x9 aspect ratio with minimum size like 800x450 up to 3200x1800.
+
 ### News category
 
 This is used for the small news. Some news category in mind:

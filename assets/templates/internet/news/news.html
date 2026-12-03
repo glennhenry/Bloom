@@ -15,6 +15,7 @@
   <style>
     .content {
       padding-top: 8px;
+      padding-right: 8px;
     }
   </style>
 </head>
@@ -26,7 +27,12 @@
         <header th:replace="~{fragments/topbar :: topbar(account=${data.account})}"></header>
         <main class="content-container">
           <div class="content">
-            <p>News hello</p>
+            <p th:text="${data.title}"></p>
+            <p th:text="'Category: ' + ${data.categoryId}"></p>
+            <p th:text="'Tags: ' + ${#strings.listJoin(data.tags, ', ')}"></p>
+            <p class="js-format-date" th:data-raw-date="${data.publishedAt}"></p>
+            <img th:src="'/' + ${data.thumbnailUrl}">
+            <p th:text="${data.content}"></p>
           </div>
           <div th:replace="~{fragments/content-sidebar :: content-sidebar}"></div>
         </main>
@@ -38,6 +44,44 @@
   </div>
 
   <th:block th:replace="~{fragments/floating-toolbar :: floating-toolbar-script}"></th:block>
+  <script>
+    $(document).ready(function () {
+      $(".js-format-date").each(function () {
+        const rawDate = $(this).attr('data-raw-date')
+        $(this).text(getFormattedDate(rawDate))
+      })
+    })
+
+    /**
+     * Get formatted date, returning a string in format like "3 December 2026 — 10:57"
+     */
+    function getFormattedDate(millis) {
+      const datePosted = new Date(Number(millis))
+
+      const year = datePosted.getFullYear()
+      const months = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
+      const monthName = months[datePosted.getMonth()];
+      const day = String(datePosted.getDate())
+
+      const hours = String(datePosted.getHours()).padStart(2, "0");
+      const minutes = String(datePosted.getMinutes()).padStart(2, "0");
+
+      return `${day} ${monthName} ${year} — ${hours}:${minutes}`
+    }
+  </script>
 </body>
 
 </html>
