@@ -64,6 +64,7 @@ export default defineConfig({
             { label: "Activity", slug: "activity" },
             { label: "Radio", slug: "radio" },
             { label: "Lobby", slug: "lobby" },
+            { label: "News", slug: "news" },
           ],
         },
       ],

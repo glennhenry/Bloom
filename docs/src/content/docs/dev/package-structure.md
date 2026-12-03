@@ -24,7 +24,7 @@ bloom/                      # Base source directory
 │
 ├── internet/               # Internet section
 │   ├── find/               # Search tools
-│   ├── info/               # News
+│   ├── news/               # News
 │   └── tools/              # Web tools and utilities
 │
 ├── kpop/                   # K-pop section
