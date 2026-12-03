@@ -10,6 +10,7 @@ import bloom.core.devtools.dummy.DummySetupCommand
 import bloom.core.mongo.RuntimeMongoCollections
 import bloom.core.web.SiteRoutes
 import bloom.core.web.fileRoutes
+import bloom.internet.news.NewsRoutes
 import bloom.kpop.cafe.CafeRoutes
 import bloom.lobby.LobbyRoutes
 import bloom.lobby.activityFeed.FeedStringsLoader
@@ -115,6 +116,7 @@ fun main() = runBlocking {
             with(AuthApiRoutes(serverContext)) { install() }
             with(CafeRoutes(serverContext)) { install() }
             with(ProfileRoutes(serverContext)) { install() }
+            with(NewsRoutes(serverContext)) { install() }
         }
     }.start()
 
