@@ -17,6 +17,10 @@
       padding-top: 8px;
       padding-right: 8px;
     }
+
+    .news-content {
+      white-space: pre-line;
+    }
   </style>
 </head>
 
@@ -32,7 +36,7 @@
             <p th:text="'Tags: ' + ${#strings.listJoin(data.tags, ', ')}"></p>
             <p class="js-format-date" th:data-raw-date="${data.publishedAt}"></p>
             <img th:src="'/' + ${data.thumbnailUrl}">
-            <p th:text="${data.content}"></p>
+            <p class="news-content" th:text="${data.content}"></p>
           </div>
           <div th:replace="~{fragments/content-sidebar :: content-sidebar}"></div>
         </main>

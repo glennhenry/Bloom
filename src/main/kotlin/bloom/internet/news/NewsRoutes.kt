@@ -6,11 +6,11 @@ import bloom.core.web.guard.getAccountData
 import bloom.internet.news.view.NewsPageModel
 import encore.route.RouteHandler
 import encore.route.guard
-import encore.time.TimeCenter
-import encore.utils.identifier.Ids
+import encore.utils.xml.XmlNode
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.thymeleaf.*
+import java.io.File
 
 class NewsRoutes(private val serverContext: ServerContext) : RouteHandler {
     private val optionalAccountGuard = OptionalAccountGuard(serverContext)
@@ -36,16 +36,20 @@ class NewsRoutes(private val serverContext: ServerContext) : RouteHandler {
     }
 
     init {
-        news.add(
-            News(
-                newsId = Ids.uuid(),
-                categoryId = "health",
-                tags = listOf("health", "lifestyle", "daily", "tips"),
-                title = "Best fruits to eat in the morning",
-                thumbnailUrl = "images/news/health/fruits.jpg",
-                content = "According to research, here are top 10 fruits to eat in the morning.",
-                publishedAt = TimeCenter.now()
+        val newsRes = File("assets/news.xml")
+        val newsNode = XmlNode.fromFile(newsRes)
+        for (newsItem in newsNode.children()) {
+            news.add(
+                News(
+                    newsId = newsItem.requireAttr("newsId"),
+                    categoryId = newsItem.requireAttr("categoryId"),
+                    tags = newsItem.requireAttr("tags").split(","),
+                    title = newsItem.requireAttr("title"),
+                    thumbnailUrl = newsItem.requireAttr("thumbnailUrl"),
+                    content = newsItem.requireValue().trimIndent(),
+                    publishedAt = newsItem.requireAttr("publishedAt").toLong()
+                )
             )
-        )
+        }
     }
 }

@@ -89,3 +89,9 @@ A "Best fruits to eat in the morning" may be within the health category, but has
 There should be an admin point (after role access system) that are accessible by certain users (e.g., admin, moderator, news reporter).
 
 This endpoint is used to create and post news. News reporter can create news, edit existing news, delete their own news, while admin has access to everything.
+
+#### news.xml
+
+Unlike cafe's topic, news generally isn't made by every users. Only certain users, a little number of them will be able to do it.
+
+Temporarily, we can use the resource file `news.xml` to add dummy news. They will be loaded at startup to populate the news without needing to touch the database.
