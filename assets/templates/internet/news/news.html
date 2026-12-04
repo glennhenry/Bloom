@@ -7,6 +7,11 @@
   <link rel="stylesheet" href="/site/reset.css">
   <link rel="stylesheet" href="/site/base.css">
   <link rel="stylesheet" href="/site/toast.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
   <script src="/site/toast.js"></script>
   <script src="/site/utils.js"></script>
@@ -14,11 +19,49 @@
   <th:block th:replace="~{fragments/topbar :: topbar-styles}"></th:block>
   <style>
     .content {
-      padding-top: 8px;
-      padding-right: 8px;
+      padding-left: 0;
+      padding-top: 4px;
+    }
+
+    .news-title-section {
+      margin-left: 8px;
+      margin-right: 8px;
+    }
+
+    .news-title-heading {
+      font-family: "Inter";
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .news-detail {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      color: #797979;
+      font-size: 14px;
+    }
+
+    .news-divider {
+      height: 1px;
+      background-color: var(--border-color);
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .news-content-section {
+      margin-left: 8px;
+      margin-right: 8px;
+    }
+
+    .news-thumb {
+      width: 500px;
+      border-radius: 4px;
     }
 
     .news-content {
+      font-size: 14px;
+      margin-top: 12px;
       white-space: pre-line;
     }
   </style>
@@ -31,12 +74,21 @@
         <header th:replace="~{fragments/topbar :: topbar(account=${data.account})}"></header>
         <main class="content-container">
           <div class="content">
-            <p th:text="${data.title}"></p>
-            <p th:text="'Category: ' + ${data.categoryId}"></p>
-            <p th:text="'Tags: ' + ${#strings.listJoin(data.tags, ', ')}"></p>
-            <p class="js-format-date" th:data-raw-date="${data.publishedAt}"></p>
-            <img th:src="'/' + ${data.thumbnailUrl}">
-            <p class="news-content" th:text="${data.content}"></p>
+            <div class="news-title-section">
+              <h1 class="news-title-heading" th:text="${data.title}"></h1>
+              <div class="news-detail">
+                <div>
+                  <p th:text="'Category: ' + ${#strings.capitalize(data.categoryId)}"></p>
+                  <p th:text="'Tags: ' + ${#strings.listJoin(data.tags, ', ')}"></p>
+                </div>
+                <p>Published at <strong class="js-format-date" th:data-raw-date="${data.publishedAt}"></strong></p>
+              </div>
+            </div>
+            <div class="news-divider"></div>
+            <div class="news-content-section">
+              <img class="news-thumb" th:src="'/' + ${data.thumbnailUrl}">
+              <p class="news-content" th:text="${data.content}"></p>
+            </div>
           </div>
           <div th:replace="~{fragments/content-sidebar :: content-sidebar}"></div>
         </main>
