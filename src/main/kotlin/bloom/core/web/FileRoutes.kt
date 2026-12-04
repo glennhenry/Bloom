@@ -24,6 +24,10 @@ fun Route.fileRoutes() {
     staticFiles("images", File("assets/images"))
     staticFiles("avatars", File("assets/avatars"))
     get("/favicon.ico") { call.respondFile(File("assets/site/favicon.ico")) }
+    get("/.well-known/appspecific/com.chrome.devtools.json") {
+        // mute chrome/edge browser devtools request
+        call.respond("{}")
+    }
 
     val docsDir = File("docs_build")
     if (File(docsDir, "index.html").exists()) {
