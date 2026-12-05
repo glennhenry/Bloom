@@ -1,6 +1,7 @@
 <!-- Contains dummy news -->
+<!-- Every contents here are fake, intended for quick comedy and examples. Please don't take anything from here seriously. Have fun! -->
 <news>
-    <item newsId="2d470322-0c21-454a-ba90-0f177c9b7008" categoryId="health" tags="health,lifestyle,daily,tips" title="Best fruits to eat in the morning" thumbnailUrl="images/news/health/fruits.jpg" publishedAt="1796387346987">
+    <item newsId="2d470322-0c21-454a-ba90-0f177c9b7008" categoryId="health" tags="health,lifestyle,daily,tips" title="Best fruits to eat in the morning" thumbnailUrl="images/news/fruits.jpg" publishedAt="1796387346987">
         According to research, here are top 10 fruits to eat in the morning.
 
         "Orange might win the nutrition race in the morning, I'm afraid." says Dr. Smith. Dr. Smith mentioned orange as the best fruit. Can we trust him though? We never know if he genuinely suggests this for everyone's wellbeing, or if he is secretly biased to orange.
@@ -27,5 +28,110 @@
         Regardless of the kind of fruits you consume in the morning, any fruits consist of essential vitamin that is beneficial for your body.
 
         We hope this tips is useful for your daily life. Enjoy fruits!
+    </item>
+    <item newsId="349fde63-ba66-48e6-b9d4-b76141993fd2" categoryId="gaming" tags="gaming,entertainment" title="What's the best game ever?" thumbnailUrl="images/news/games.jpg" publishedAt="1796475676997">
+        As years go by, new games get released. Everyone has different choice, but there must be one game that is the best.
+		
+		We took a survey to users of Bloom and we received a surprising result:
+		
+		- Out of 17964 respondents, 100% of them chose Genshin Impact as the best game.
+		
+		Of course the survey wasn't rigged — it was purely done on real people. Whether you like Genshin Impact or not, it's really the best game ever 😀
+		
+		And to remind you, this news isn't biased to Genshin either. It's a popular game anyway, so no hate please.
+		
+		Genshin Impact offers a lot of fun, from exploration, adventure, story, beautiful characters, engaging gameplay, and on top of everything, it's free.
+		
+		Genshin Impact can be played from various platforms including PC, mobile, and some consoles. They are considered lightweight for its gameplay and graphics.
+		
+		So what are you waiting for, download Genshin Impact now!
+		
+		Disclaimer: this news isn't endorsed by any particular company or title.
+    </item>
+    <item newsId="a0289708-df7b-429a-af81-e5983be3325b" categoryId="finance" tags="finance,economy,saving,tips" title="How to survive in late month" thumbnailUrl="images/news/money.jpg" publishedAt="1796477226145">
+        You ever wondered by late month goes very slow? Right, this happens when you are out of money. Everyone goes broke after all.
+		
+		This news tells you how to make the best of your money during late month. This isn't malicious crypto suggestion, scam, or any kind of scheme you may imagine.
+		
+		First, think about what waste your money in the early month. A key to efficient spending is to... spend less 😀.
+		
+		Seriously. Imagine getting paid 1000 cash in a month. If you spend just 10 by 20th, you will still have 990 cash in your wallet! It may sound too good to be true, but it is.
+		
+		Then, 990 must be a lot for the rest 10 days. We believe it's an abundant amount of money that should be enough for anyone, whether they are in the low-middle or high-class.
+		
+		Life is such a wonderful experience if you have money. If you don't have money though, it can be painful. We hope this news helped you in the journey of saving money. Happy saving!
+    </item>
+    <item newsId="f331237d-17be-471e-ad3f-aa1b75cd32ef" categoryId="science-tech" tags="technology,programming" title="The best programming award goes to..." thumbnailUrl="images/news/coding.jpg" publishedAt="1796477862754">
+        A lot of programming languages exist for different kind of reasons. There's a saying that a perfect language end up as another specialized language.
+		
+		However, we disagree with that statement. We are here to pass an award to the best programming languages in the world.
+		
+		We summarized the best languages, the nominees are:
+		
+		- Python
+		- JavaScript
+		- Kotlin
+		- Java
+		- C++
+		
+		And the best programming language goes to...
+		
+		Kotlin!
+		
+		Fun fact time! Out of the 5 nominees, Kotlin is the youngest language — that's the maknae in Bloom language 😭.
+		
+		We wondered why does Kotlin come out as the best language. Could it be that being maknae gives them more attention, and therefore gives them more chance to win people's heart?
+		
+		Kotlin is a JVM language (it beats Java itself, wow!) which supports strong typing. It has special features like extension function, data class, coroutine, and many more.
+		
+		Different language optimize different things, but Kotlin is the best language in every cases. For our news readers, consider using Kotlin for your future project. Kotlin for life, happy coding!
+    </item>
+    <item newsId="884aecf7-3ac4-410e-b907-09c795457850" categoryId="kpop" tags="entertainment,kpop" title="Best K-pop group, uncensored" thumbnailUrl="images/news/stars.jpg" publishedAt="1796478748017">
+        Here we go, this is the most brutal news Bloom will ever release. As a fact, we went through a lot just to publish this post. Those stans at Bloom cafe never stops debating which groups are the best.
+		
+		Our news director told us to not write such a long article. The time spend to reach the winner announcement may increase K-pop fans' blood circulation and heart beat. When such thing happens, it can increase the potential of chaos in Bloom cafe.
+		
+		The best K-pop group can be measured by various parameters. However, there is obviously one group that satisfy everything — and that group is...
+		
+		Kep1er!
+		
+		I hope that won't make you smash your table. Only facts are allowed in Bloom news, no bias are involved. All results are based on survey, vote, and professional judges.
+		
+		Now why is Kep1er the best K-pop group ever?
+		
+		We talked with our judges about this, and this is their reasoning:
+		
+		- They are lovely. I love them, my wife love them, my son love them, everyone in our family love them — professional judge Mr. Tim.
+		- Nothing can replace them except themselves. That's right, that's basically nobody, and they are the only one — professional judge Ms. Alice.
+		- Music good, members good, performance good, content? They are funny — professional judge Dr. Jim.
+		
+		Kep1er is definitely not the most popular group — but they are still the best. This is proof that Bloom news only take facts into matter, we understand the fact that they are not the most popular K-pop group.
+		
+		For readers that don't know Kep1er yet or still can't agree with this result, we recommend you to check Kep1er.
+		
+		Any K-pop group you listens, they are all made for entertainment. For this news though, they own the spotlight.
+		
+		Hopefully after reading this, you can acknowledge them more. And please do not start rant post in Bloom cafe like everyone else is thinking. Happy streaming, Kep1ian!
+    </item>
+    <item newsId="e914ce03-0b6d-4511-a7e3-04adddd6de5a" categoryId="others" tags="fact check, media literacy" title="Is Bloom best K-pop group rigged? Debunking Bloom news" thumbnailUrl="images/news/dark.jpg" publishedAt="1796480118185">
+        Bloom news just released a K-pop news on best K-pop group. The news author never consider their actions — the typical Bloom news author. Just 5 minutes and Bloom cafe blew up with hundred of rant posts. Some of them are hate on Kep1er, sadly. They are getting dragged into this mess because of the author.
+		
+		This article isn't made to hate Kep1er, they are a great K-pop group indeed.
+		
+		First, the professional judges look fishy. The article claims they are professional, yet they fail to even reason.
+		
+		Second, there is no proof on fan voting and survey. The majority of Bloom users are Kep1er fans, how could they not be biased to Kep1er?
+		
+		Third, the article proudly says "no bias involved" when it's not.
+		
+		Last but not least, they abuse the so called "unbiased" news as a way to promote Kep1er. Why would they encourage readers to stream anyway?
+		
+		There are still a lot of things to unpack, but I must stop here.
+		
+		I'm afraid that this post will generate even more ranting posts in the cafe, considering Bloom users are all Kep1er fans.
+		
+		No K-pop groups are bad. The best K-pop group? I hope it's not Kep1er.
+		
+		And for Kep1ian reading this, I hope you don't mass report. We encountered toxic Kep1ian along the way — but we know not everyone is like that.
     </item>
 </news>

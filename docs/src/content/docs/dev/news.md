@@ -75,9 +75,12 @@ This is used for the small news. Some news category in mind:
 - Gossip `gs` (e.g., celeb news)
 - Beauty `bt`
 - Science & Technology `st`
-- Entertainment `et` (music, movies)
-- Sports `sp`
+- Entertainment `et`
+- K-pop `kp`
+- Movies `mv`
+- Music `ms`
 - Gaming `gm`
+- Sports `sp`
 - Others `ot` (any others uncategorized news)
 
 Each news has a category, representing their genre of belonging. On the other hand, news also have tags, which are list of keywords that are relevant to the news.
