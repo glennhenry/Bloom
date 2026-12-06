@@ -34,29 +34,32 @@ Made with [Encore](https://github.com/glennhenry/Encore).
 
 # Server Manual
 
-This guide assumes default settings set from the `venue.xml` file.
-
 ## Requirements
 
-- **Java 25+**
-- **MongoDB v8.0+**
-- **Node v18.20.8 or v20.3.0, v22.0.0+** (only for docs)
+This server can be run on any platform. To run the server, you need to install:
+
+- **Java 27** ([JDK 27 Oracle](https://www.oracle.com/java/technologies/javase/jdk27-archive-downloads.html)).
+- **MongoDB Community Edition v9.0+** ([MongoDB](https://www.mongodb.com/try/download/community)).
 
 ## Setup
 
-To run the server, ensure MongoDB is running on `mongodb://localhost:27017`. Then, run the following command:
+This guide assumes default settings set from the `venue.xml` file.
+
+1. Before running the server, ensure MongoDB is running on `mongodb://localhost:27017`
+2. Run the server with the command:
 
 ```bash
 .\gradlew run
 ```
 
-- File and API server runs on `127.0.0.1:8080`
+- HTTP server runs on `127.0.0.1:8080`
+- Socket server runs on `127.0.0.1:7777`
 
 You can also run the server from IntelliJ IDE run plugin on `Application.kt`.
 
 ## Build
 
-To build the server, simply run the `build.bat/sh` script. Output will be in `deploy/`. Run the deployment server using `java -jar bloom.jar`.
+To build the server, simply run the `build.bat/sh` script. Relevant assets will be copied and output will be in `deploy/`. Run the deployment server using `java -jar bloom.jar`.
 
 For manual build:
 
@@ -92,7 +95,11 @@ Exclusive to `127.0.0.1:8080/backstage` (open image to see it larger):
 
 Empty documentation template ([built with Starlight](https://starlight.astro.build/), based on [sl-obsidian-starter](https://github.com/glennhenry/sl-obsidian-starter)) is available on `docs/`
 
-To run the website locally on development mode:
+To run the documentation website, you need to install:
+
+- **Node v18.20.8 or v20.3.0, v22.0.0+**
+
+Run the website locally on development mode by:
 
 ```bash
 cd docs
