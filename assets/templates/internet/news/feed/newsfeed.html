@@ -1,0 +1,114 @@
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="/site/favicon.ico">
+  <link rel="stylesheet" href="/site/reset.css">
+  <link rel="stylesheet" href="/site/base.css">
+  <link rel="stylesheet" href="/site/toast.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="/site/toast.js"></script>
+  <script src="/site/utils.js"></script>
+  <title>Bloom.NewsFeed</title>
+  <th:block th:replace="~{fragments/topbar :: topbar-styles}"></th:block>
+  <th:block th:replace="~{internet/news/categoryFeed/feed-item :: feed-item-styles}"></th:block>
+  <style>
+    .content {
+      padding-left: 0;
+    }
+
+    li {
+      all: unset;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-item {
+      padding: 8px;
+      border-bottom: 1px solid #dadada;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="layout">
+      <div class="core">
+        <header th:replace="~{fragments/topbar :: topbar(account=${data.account})}"></header>
+        <main class="content-container">
+          <div class="content">
+            <!-- Main feed: because the lack of news, the complex feed isn't made yet -->
+            <!-- This current feed is essentially the news category feed -->
+            <ul class="news-list">
+              <li class="news-item" th:each="news : ${data.news}">
+                <div th:replace="~{internet/news/categoryFeed/feed-item :: feed-item(
+                    thumbUrl=${news.thumbnailUrl}, 
+                    newsUrl=${news.newsUrl}, 
+                    title=${news.title}, 
+                    description=${news.description},
+                    publishedAt=${news.publishedAt})}">
+                </div>
+              </li>
+            </ul>
+            <p style="margin:8px;font-style: italic;">Every contents here are fake, intended for quick comedy and examples. Please don't take anything from here seriously. Have fun!</p>
+          </div>
+          <div th:replace="~{fragments/content-sidebar :: content-sidebar}"></div>
+        </main>
+      </div>
+    </div>
+    <ul th:replace="~{fragments/floating-toolbar :: floating-toolbar}"></ul>
+    <div class="toast-container"></div>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </div>
+
+  <th:block th:replace="~{fragments/floating-toolbar :: floating-toolbar-script}"></th:block>
+  <script>
+    $(document).ready(function () {
+      $(".js-format-date").each(function () {
+        const rawDate = $(this).attr('data-raw-date')
+        $(this).text(formatDate(rawDate))
+      })
+    })
+
+    /**
+     * Format date like "3 December 2026 — 10:57"
+     */
+    function formatDate(millis) {
+      const datePosted = new Date(Number(millis))
+
+      const year = datePosted.getFullYear()
+      const months = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
+      const monthName = months[datePosted.getMonth()];
+      const day = String(datePosted.getDate())
+
+      const hours = String(datePosted.getHours()).padStart(2, "0");
+      const minutes = String(datePosted.getMinutes()).padStart(2, "0");
+
+      return `${day} ${monthName} ${year} — ${hours}:${minutes}`
+    }
+  </script>
+</body>
+
+</html>

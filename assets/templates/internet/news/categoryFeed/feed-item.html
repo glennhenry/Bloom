@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="feed-item-styles">
+  <style>
+    .feed-item {
+      display: flex;
+      gap: 8px;
+      max-width: 700px;
+    }
+
+    .news-img {
+      width: 200px;
+      max-width: fit-content;
+      height: 100px;
+    }
+
+    .news-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .news-title {
+      font-family: "Inter";
+      font-size: 16px;
+      font-weight: bold;
+      line-height: 1.1;
+    }
+
+    .news-description {
+      color: #898989;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .news-item-timestamp {
+      color: #898989;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="feed-item" th:fragment="feed-item(thumbUrl, newsUrl, title, description, publishedAt)">
+    <img class="news-img" th:src="'/' + ${thumbUrl}">
+    <div class="news-details">
+      <div>
+        <a class="news-title" th:href="${newsUrl}" th:text="${title}"></a>
+        <p class="news-description" th:text="${description}"></p>
+      </div>
+      <p class="js-format-date news-item-timestamp" th:attr="data-raw-date=${publishedAt}"></p>
+    </div>
+  </div>
+</body>
+
+</html>
