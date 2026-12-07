@@ -23,6 +23,11 @@
       padding-left: 0;
     }
 
+    .author-link {
+      padding: 4px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
     li {
       all: unset;
     }
@@ -34,7 +39,7 @@
 
     .news-item {
       padding: 8px;
-      border-bottom: 1px solid #dadada;
+      border-bottom: 1px solid var(--border-color);
     }
   </style>
 </head>
@@ -46,6 +51,12 @@
         <header th:replace="~{fragments/topbar :: topbar(account=${data.account})}"></header>
         <main class="content-container">
           <div class="content">
+            <div class="author-link">
+              <a class="icon-link" href="/news/author" style="width:max-content;">
+                <img src="/icons/pencil.png" width="24px" alt="House">
+                <p>News authoring</p>
+              </a>
+            </div>
             <!-- Main feed: because the lack of news, the complex feed isn't made yet -->
             <!-- This current feed is essentially the news category feed -->
             <ul class="news-list">
@@ -59,7 +70,8 @@
                 </div>
               </li>
             </ul>
-            <p style="margin:8px;font-style: italic;">Every contents here are fake, intended for quick comedy and examples. Please don't take anything from here seriously. Have fun!</p>
+            <p style="margin:8px;font-style: italic;">Every contents here are fake, intended for quick comedy and
+              examples. Please don't take anything from here seriously. Have fun!</p>
           </div>
           <div th:replace="~{fragments/content-sidebar :: content-sidebar}"></div>
         </main>

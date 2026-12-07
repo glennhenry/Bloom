@@ -1,17 +1,22 @@
 package bloom.internet.news
 
 import bloom.core.context.ServerContext
+import bloom.core.web.common.BasicModel
 import bloom.core.web.guard.OptionalAccountGuard
 import bloom.core.web.guard.getAccountData
-import bloom.internet.news.view.NewsFeedItemModel
-import bloom.internet.news.view.NewsFeedModel
-import bloom.internet.news.view.NewsViewModel
+import bloom.internet.news.view.model.NewsFeedItemModel
+import bloom.internet.news.view.model.NewsFeedModel
+import bloom.internet.news.view.model.NewsViewModel
+import bloom.internet.news.view.payload.NewsAuthorPayload
 import bloom.kpop.cafe.toUrlSlug
+import encore.fancam.Fancam
 import encore.route.RouteHandler
 import encore.route.guard
+import encore.serialization.JSON
 import encore.utils.identifier.shortUuid
 import encore.utils.xml.XmlNode
 import io.ktor.http.*
+import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.thymeleaf.*
@@ -86,6 +91,25 @@ class NewsRoutes(private val serverContext: ServerContext) : RouteHandler {
                 }
 
                 call.respond(ThymeleafContent("internet/news/newsview.html", mapOf("data" to data)))
+            }
+        }
+
+        get("/news/author") {
+            guard(call, optionalAccountGuard) {
+                call.respond(
+                    ThymeleafContent(
+                        "internet/news/newsauthor.html",
+                        mapOf("data" to BasicModel(call.attributes.getAccountData()))
+                    )
+                )
+            }
+        }
+
+        post("/news/author") {
+            guard(call, optionalAccountGuard) {
+                val data = JSON.decode<NewsAuthorPayload>(call.receiveText())
+                Fancam.info { "News author payload: ${data}" }
+                call.respond(HttpStatusCode.OK)
             }
         }
     }

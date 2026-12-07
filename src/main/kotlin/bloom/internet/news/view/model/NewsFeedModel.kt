@@ -1,4 +1,4 @@
-package bloom.internet.news.view
+package bloom.internet.news.view.model
 
 import bloom.core.web.common.AccountData
 
