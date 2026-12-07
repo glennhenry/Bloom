@@ -3,7 +3,8 @@ package bloom.internet.news
 import bloom.core.context.ServerContext
 import bloom.core.web.guard.OptionalAccountGuard
 import bloom.core.web.guard.getAccountData
-import bloom.internet.news.view.NewsPageModel
+import bloom.internet.news.view.NewsFeedModel
+import bloom.internet.news.view.NewsViewModel
 import encore.route.RouteHandler
 import encore.route.guard
 import encore.utils.xml.XmlNode
@@ -19,8 +20,17 @@ class NewsRoutes(private val serverContext: ServerContext) : RouteHandler {
     override fun Route.install() {
         get("/news") {
             guard(call, optionalAccountGuard) {
-                val news = news.first()
-                val data = NewsPageModel(
+                val data = NewsFeedModel(
+                    account = call.attributes.getAccountData()
+                )
+                call.respond(ThymeleafContent("internet/news/newsfeed.html", mapOf("data" to data)))
+            }
+        }
+
+        get("/news/{categoryId}/{title}/{id}") {
+            guard(call, optionalAccountGuard) {
+                val news = news.random()
+                val data = NewsViewModel(
                     account = call.attributes.getAccountData(),
                     newsId = news.newsId,
                     categoryId = news.categoryId,
@@ -30,7 +40,7 @@ class NewsRoutes(private val serverContext: ServerContext) : RouteHandler {
                     content = news.content,
                     publishedAt = news.publishedAt,
                 )
-                call.respond(ThymeleafContent("internet/news/news.html", mapOf("data" to data)))
+                call.respond(ThymeleafContent("internet/news/newsview.html", mapOf("data" to data)))
             }
         }
     }

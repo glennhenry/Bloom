@@ -3,9 +3,9 @@ package bloom.internet.news.view
 import bloom.core.web.common.AccountData
 
 /**
- * Model for the news page: `/news/...`.
+ * Model for the news view page: `/news/...`.
  */
-data class NewsPageModel(
+data class NewsViewModel(
     val account: AccountData?,
     val newsId: String,
     val categoryId: String,
