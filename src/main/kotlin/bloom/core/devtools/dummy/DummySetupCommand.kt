@@ -55,6 +55,9 @@ class DummySetupCommand(private val db: MongoDatabase) : Command {
     override val description: String = """
         Prepare dummy activities for the website.
         This will make use the DummyActivitySetup class.
+        
+        Please ensure that the database is already set up
+        using the command 'Setup DB'.
     """.trimIndent()
     override val arguments: List<Argument> = emptyList()
 
