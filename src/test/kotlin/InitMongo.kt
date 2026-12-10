@@ -16,7 +16,8 @@ val TestCollections = MongoCollections(
     reply = "test_reply",
     likes = "test_likes",
     spaces = "test_spaces",
-    sections = "test_sections"
+    sections = "test_sections",
+    news = "test_news"
 )
 
 suspend fun initMongo(

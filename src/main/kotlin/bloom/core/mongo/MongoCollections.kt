@@ -17,7 +17,8 @@ data class MongoCollections(
     val reply: String,
     val likes: String,
     val spaces: String,
-    val sections: String
+    val sections: String,
+    val news: String
 )
 
 val RuntimeMongoCollections = MongoCollections(
@@ -31,5 +32,6 @@ val RuntimeMongoCollections = MongoCollections(
     reply = "reply",
     likes = "likes",
     spaces = "spaces",
-    sections = "sections"
+    sections = "sections",
+    news = "news"
 )

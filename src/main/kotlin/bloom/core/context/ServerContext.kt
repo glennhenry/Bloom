@@ -4,6 +4,9 @@ import bloom.activity.ActivitySubunit
 import bloom.auth.session.BlankSessionStore
 import bloom.auth.session.SessionStore
 import bloom.auth.session.WebsiteSessionSubunit
+import bloom.internet.news.data.BlankNewsRepository
+import bloom.internet.news.data.NewsRepository
+import bloom.internet.news.data.NewsSubunit
 import bloom.kpop.cafe.collection.BlankCollectionRepository
 import bloom.kpop.cafe.collection.CollectionRepository
 import bloom.kpop.cafe.collection.CollectionSubunit
@@ -82,6 +85,7 @@ data class ServerContext(
          * @param topicRepository Used to build [bloom.kpop.cafe.topic.TopicSubunit].
          * @param replyRepository Used to build [bloom.kpop.cafe.reply.ReplySubunit].
          * @param likesRepository Used to build [bloom.kpop.cafe.likes.LikesSubunit].
+         * @param newsRepository
          */
         fun createForTest(
             parentScope: CoroutineScope = CoroutineScope(EmptyCoroutineContext),
@@ -95,6 +99,7 @@ data class ServerContext(
             topicRepository: TopicRepository = InMemoryTopicRepository(),
             replyRepository: ReplyRepository = InMemoryReplyRepository(),
             likesRepository: LikesRepository = InMemoryLikesRepository(),
+            newsRepository: NewsRepository = BlankNewsRepository()
         ): ServerContext {
             val account = AccountSubunit.createForTest(accountRepository)
             val session = SessionSubunit.createForTest(parentScope)
@@ -108,6 +113,7 @@ data class ServerContext(
             val likes = LikesSubunit.createForTest(likesRepository)
             val activity = ActivitySubunit.createForTest()
             val activityFeed = ActivityFeedSubunit.createForTest()
+            val news = NewsSubunit.createForTest(newsRepository)
 
             return ServerContext(
                 appScope = parentScope,
@@ -128,7 +134,8 @@ data class ServerContext(
                     reply = reply,
                     likes = likes,
                     activity = activity,
-                    activityFeed = activityFeed
+                    activityFeed = activityFeed,
+                    news = news
                 ),
                 locator = SubunitLocator(),
             )
@@ -165,6 +172,7 @@ data class ServerContext(
  * @property collection Provides API related to cafe collection.
  * @property activity Provides API related to activity.
  * @property activityFeed Provides API related to activity feed.
+ * @property news
  */
 data class ServerSubunits(
     val account: AccountSubunit,
@@ -179,7 +187,8 @@ data class ServerSubunits(
     val likes: LikesSubunit,
     val collection: CollectionSubunit,
     val activity: ActivitySubunit,
-    val activityFeed: ActivityFeedSubunit
+    val activityFeed: ActivityFeedSubunit,
+    val news: NewsSubunit,
 ) {
     /**
      * Return all server subunit instances.
@@ -197,7 +206,8 @@ data class ServerSubunits(
             likes,
             collection,
             activity,
-            activityFeed
+            activityFeed,
+            news,
         )
     }
 

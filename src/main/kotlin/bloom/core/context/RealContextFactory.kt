@@ -5,6 +5,8 @@ import bloom.auth.session.MongoSessionStore
 import bloom.auth.session.WebsiteSessionSubunit
 import bloom.core.RealUserCreationFactory
 import bloom.core.mongo.MongoCollections
+import bloom.internet.news.data.MongoNewsRepository
+import bloom.internet.news.data.NewsSubunit
 import bloom.kpop.cafe.collection.CollectionSubunit
 import bloom.kpop.cafe.collection.MongoCollectionRepository
 import bloom.kpop.cafe.likes.LikesSubunit
@@ -99,6 +101,9 @@ class RealContextFactory(
             spaceCollection = mongoDatabase.getCollection(collections.spaces),
             sectionCollection = mongoDatabase.getCollection(collections.sections)
         )
+        val newsRepository = MongoNewsRepository(
+            news = mongoDatabase.getCollection(collections.news)
+        )
 
         val websiteSession = WebsiteSessionSubunit(appScope, TimeCenter.source, sessionStore)
         val topicSubunit = TopicSubunit(topicRepository)
@@ -107,6 +112,7 @@ class RealContextFactory(
         val collectionSubunit = CollectionSubunit(collectionRepository)
         val activitySubunit = ActivitySubunit(appScope).also { it.start() }
         val activityFeedSubunit = ActivityFeedSubunit()
+        val newsSubunit = NewsSubunit(newsRepository)
 
         val subunits = ServerSubunits(
             account = accountSubunit,
@@ -121,7 +127,8 @@ class RealContextFactory(
             likes = likesSubunit,
             collection = collectionSubunit,
             activity = activitySubunit,
-            activityFeed = activityFeedSubunit
+            activityFeed = activityFeedSubunit,
+            news = newsSubunit
         )
 
         // debut all subunits
