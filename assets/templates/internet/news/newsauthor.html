@@ -98,9 +98,13 @@
         })
 
         if (response.ok) {
-          window.location.reload()
-          return
+          if (response.redirected) {
+            window.location.href = response.url;
+            return;
+          }
         } else if (response.status == 400) {
+          Toast.error("Author failed", await response.text())
+        } else if (response.status == 500) {
           Toast.error("Send error", await response.text())
         }
       } catch (err) {
