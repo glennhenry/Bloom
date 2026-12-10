@@ -41,6 +41,10 @@
       padding: 8px;
       border-bottom: 1px solid var(--border-color);
     }
+
+    .news-infobox {
+      margin: 8px;
+    }
   </style>
 </head>
 
@@ -59,7 +63,7 @@
             </div>
             <!-- Main feed: because the lack of news, the complex feed isn't made yet -->
             <!-- This current feed is essentially the news category feed -->
-            <ul class="news-list">
+            <ul class="news-list" th:if="${not #lists.isEmpty(data.news)}">
               <li class="news-item" th:each="news : ${data.news}">
                 <div th:replace="~{internet/news/categoryFeed/feed-item :: feed-item(
                     thumbUrl=${news.thumbnailUrl}, 
@@ -70,8 +74,11 @@
                 </div>
               </li>
             </ul>
-            <p style="margin:8px;font-style: italic;">Every contents here are fake, intended for quick comedy and
-              examples. Please don't take anything from here seriously. Have fun!</p>
+            <div class="news-infobox">
+              <p th:if="${#lists.isEmpty(data.news)}">No news yet ^^</p>
+              <p>Every contents here are fake, intended for quick comedy and examples. Please don't take anything from
+                here seriously. Have fun!</p>
+            </div>
           </div>
           <div th:replace="~{fragments/content-sidebar :: content-sidebar}"></div>
         </main>

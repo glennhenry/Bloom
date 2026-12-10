@@ -7,6 +7,7 @@ import bloom.core.context.ServerContext
 import bloom.core.mongo.RuntimeMongoCollections
 import bloom.core.mongo.collection.UserAccount
 import bloom.core.mongo.collection.UserId
+import bloom.internet.news.News
 import bloom.kpop.cafe.CafeActivity
 import bloom.kpop.cafe.Sections
 import bloom.kpop.cafe.collection.LatestSectionPostInfo
@@ -30,6 +31,8 @@ import encore.time.TimeCenter
 import encore.utils.identifier.shortUuid
 import encore.utils.types.Report
 import encore.utils.types.okOrThrow
+import encore.utils.xml.XmlNode
+import java.io.File
 import kotlin.random.Random
 
 /**
@@ -365,6 +368,23 @@ class DummySetupCommand(private val db: MongoDatabase) : Command {
         } catch (e: Exception) {
             Fancam.error(e, "dummysetup") { "Scandal during dummy setup" }
             return CommandResult.Error("Scandal during dummy setup: ${e.message}")
+        }
+
+        // add news
+        val newsRes = File("assets/news.xml")
+        val newsNode = XmlNode.fromFile(newsRes)
+        for (newsItem in newsNode.children()) {
+            serverContext.subunits.news.addNews(
+                News(
+                    newsId = newsItem.requireAttr("newsId"),
+                    categoryId = newsItem.requireAttr("categoryId"),
+                    tags = newsItem.requireAttr("tags").split(","),
+                    title = newsItem.requireAttr("title"),
+                    thumbnailUrl = newsItem.requireAttr("thumbnailUrl"),
+                    content = newsItem.requireValue().trimIndent(),
+                    publishedAt = newsItem.requireAttr("publishedAt").toLong()
+                )
+            )
         }
 
         Fancam.info { "Dummy setup completed." }
