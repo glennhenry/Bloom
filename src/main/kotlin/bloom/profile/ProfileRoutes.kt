@@ -38,6 +38,7 @@ class ProfileRoutes(private val serverContext: ServerContext) : RouteHandler {
             guard(call, optionalAccountGuard) {
                 val username = serverContext.subunits.account.getRandomUsername().okOrNull() ?: run {
                     call.respond(HttpStatusCode.NotFound, "No user exist")
+                    return@guard
                 }
                 Fancam.debug { "Random profile request to '$username'" }
                 call.respondRedirect("/profile/@$username/overview", permanent = false)

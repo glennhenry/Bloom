@@ -175,8 +175,12 @@ class AccountSubunit(private val accountRepository: AccountRepository) : Subunit
     suspend fun getRandomUsername(): Outcome<UserId?> {
         return accountRepository.getRandomUsername()
             .onFailure {
-                Fancam.error(it, Tags.Account) {
-                    "Get random username failed with repository scandal"
+                if (it is DocumentNotFoundException) {
+                    Fancam.warn { "getRandomUsername fail because no user exist" }
+                } else {
+                    Fancam.error(it, Tags.Account) {
+                        "Get random username failed with repository scandal"
+                    }
                 }
             }
             .toOutcome { userId -> return Outcome.Ok(userId) }
