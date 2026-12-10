@@ -12,6 +12,7 @@
   <script src="/site/utils.js"></script>
   <title>Bloom.NewsAuthor</title>
   <th:block th:replace="~{fragments/topbar :: topbar-styles}"></th:block>
+  <th:block th:replace="~{fragments/textfield :: textfield-styles}"></th:block>
   <style>
     .form {
       display: flex;
@@ -37,8 +38,8 @@
     }
 
     #form-content {
-      width: 400px;
-      height: 400px;
+      width: 500px;
+      height: 300px;
     }
   </style>
 </head>
@@ -52,13 +53,14 @@
           <div class="content">
             <h1>News author</h1>
             <p>Create news here!</p>
-            <p>Temporary news authoring endpoint, only basic validation</p>
             <form class="form">
               <input id="form-title" type="text" placeholder="Title" required>
               <input id="form-category" type="text" placeholder="Category (categoryId)" required>
               <input id="form-tags" type="text" placeholder="Tags (separate by comma)" required>
               <input id="form-imgurl" type="text" placeholder="Image file name (in /images/news/...)" required>
-              <textarea id="form-content" placeholder="Type anything..." required></textarea>
+              <div
+                th:replace="~{fragments/textfield :: tracking-textarea(minLength=100, maxLength=3000, placeholder='News content here...', textareaId='form-content', textareaClasses='')}">
+              </div>
               <button type="submit" class="send-btn">Send</button>
             </form>
           </div>
@@ -72,6 +74,7 @@
   </div>
 
   <th:block th:replace="~{fragments/floating-toolbar :: floating-toolbar-script}"></th:block>
+  <th:block th:replace="~{fragments/textfield :: textfield-scripts}"></th:block>
   <script>
     $(document).ready(function () {
       $(".form").submit(function (event) {
