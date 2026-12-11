@@ -23,12 +23,4 @@
 		<name>Kep1er Discussion</name>
 		<description>Talk anything about Kep1er</description>
 	</section>
-	<section id="media" spaceId="terrace" order="0">
-		<name>Media</name>
-		<description>Talk about others media</description>
-	</section>
-	<section id="games" spaceId="terrace" order="1">
-		<name>Games</name>
-		<description>Gaming talk</description>
-	</section>
 </sections>
