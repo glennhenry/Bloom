@@ -2,7 +2,7 @@ package bloom.authoring
 
 import java.io.File
 
-fun String.writeToFile(filename: String, outputDir: String = "assets") {
+fun String.writeToFile(filename: String, outputDir: String = "assets/init") {
     File(outputDir).mkdirs()
     File(outputDir, filename).writeText(this)
 }
