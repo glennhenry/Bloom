@@ -24,7 +24,7 @@ fun renderTopics(
             val topicLikes = allTopicLikes.filter { it.postId == topic.topicId }
             val topicReplies = replies.values.filter { it.topicId == topic.topicId }
             """
-            |<topic topicId="${topic.topicId}">
+            |<topic topicId="${topic.topicId}" sectionId="${topic.sectionId}">
             |    <title>${topic.title}</title>
             |    <authorId>${topic.authorId}</authorId>
             |    <content>
