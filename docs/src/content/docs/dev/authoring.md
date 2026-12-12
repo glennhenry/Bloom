@@ -118,3 +118,5 @@ The same content above may generate this XML:
 :::caution
 Although the likes, replies, and counters of topic are all semantically correct, they may not check out with accounts stats since they are pre-generated beforehand.
 :::
+
+Every exported XML from builder and those XML data needed for dummy generation is located at `assets/init`.

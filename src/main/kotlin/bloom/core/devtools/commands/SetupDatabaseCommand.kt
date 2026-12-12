@@ -56,7 +56,7 @@ class SetupDatabaseCommand(private val mongoClient: MongoClient) : Command {
             .withCodecRegistry(CodecRegistry)
 
         // setup spaces
-        val spaceFile = File("assets/spaces.xml").also {
+        val spaceFile = File("assets/init/spaces.xml").also {
             if (!it.exists()) {
                 return CommandResult.ExecutionFailure("assets/spaces.xml does not exist")
             }
@@ -66,7 +66,7 @@ class SetupDatabaseCommand(private val mongoClient: MongoClient) : Command {
         spaceCollection.insertMany(spaces)
 
         // setup sections
-        val sectionFile = File("assets/sections.xml").also {
+        val sectionFile = File("assets/init/sections.xml").also {
             if (!it.exists()) {
                 return CommandResult.ExecutionFailure("assets/sections.xml does not exist")
             }
