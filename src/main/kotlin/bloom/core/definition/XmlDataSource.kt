@@ -2,6 +2,7 @@ package bloom.core.definition
 
 import encore.definition.FileDataSource
 import java.io.File
+import java.io.InputStream
 
 /**
  * Data source for `.xml` files.
@@ -21,5 +22,13 @@ class XmlDataSource(private val filePath: String) : FileDataSource {
 
     override fun readBytes(): ByteArray {
         error("Use readText() :)")
+    }
+
+    override fun asFile(): File {
+        TODO("Not yet implemented")
+    }
+
+    override fun asInputStream(): InputStream {
+        TODO("Not yet implemented")
     }
 }
