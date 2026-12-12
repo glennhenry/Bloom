@@ -11,11 +11,9 @@ import encore.backstage.command.types.Argument
 import encore.backstage.command.types.ArgumentInputs
 import encore.backstage.command.types.CommandResult
 import encore.utils.types.onFail
+import encore.utils.xml.XmlNode
 import encore.venue.Venue
-import org.w3c.dom.Element
-import org.xml.sax.InputSource
 import java.io.File
-import java.io.StringReader
 import javax.xml.parsers.DocumentBuilderFactory
 
 /**
@@ -85,17 +83,15 @@ class SetupDatabaseCommand(private val mongoClient: MongoClient) : Command {
     private val builder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
 
     private fun readSpacesXml(file: File): List<Space> {
-        val document = builder.parse(InputSource(StringReader(file.readText())))
-        val spaces = document.getElementsByTagName("space")
+        val spaces = XmlNode.fromFile(file)
         val result = mutableListOf<Space>()
 
-        for (i in 0 until spaces.length) {
-            val space = spaces.item(i) as Element
+        for (space in spaces.children()) {
             result.add(
                 Space(
-                    id = space.getAttribute("id"),
-                    name = space.textContent,
-                    order = space.getAttribute("order").toInt()
+                    id = space.attr("id"),
+                    name = space.value(),
+                    order = space.attr("order").toInt()
                 )
             )
         }
@@ -104,19 +100,17 @@ class SetupDatabaseCommand(private val mongoClient: MongoClient) : Command {
     }
 
     private fun readSectionsXml(file: File): List<Section> {
-        val document = builder.parse(InputSource(StringReader(file.readText())))
-        val sections = document.getElementsByTagName("section")
+        val sections = XmlNode.fromFile(file)
         val result = mutableListOf<Section>()
 
-        for (i in 0 until sections.length) {
-            val space = sections.item(i) as Element
+        for (section in sections.children()) {
             result.add(
                 Section(
-                    id = space.getAttribute("id"),
-                    spaceId = space.getAttribute("spaceId"),
-                    name = space.getElementsByTagName("name").item(0).textContent,
-                    description = space.getElementsByTagName("description").item(0).textContent,
-                    order = space.getAttribute("order").toInt(),
+                    id = section.attr("id"),
+                    spaceId = section.attr("spaceId"),
+                    name = section["name"].value(),
+                    description = section["description"].value(),
+                    order = section.attr("order").toInt(),
                     topicCounts = 0,
                     latestPost = null
                 )
