@@ -1,9 +1,9 @@
 package bloom.core.devtools.commands
 
 import bloom.core.context.ServerContext
-import bloom.core.mongo.collection.ServerObjects
 import bootstrap.CodecRegistry
 import com.mongodb.kotlin.client.coroutine.MongoClient
+import encore.EncoreDatabaseConfig
 import encore.backstage.command.Command
 import encore.backstage.command.types.Argument
 import encore.backstage.command.types.ArgumentInputs
@@ -12,14 +12,16 @@ import encore.backstage.command.types.CommandResult
 import encore.venue.Venue
 
 /**
- * This command can be used to reset the database and re-setup it after.
+ * Command to reset database and re-setup it after.
  *
  * Actions:
- * 1. Drop the existing database of [encore.EncoreDatabaseConfig.dbName].
+ * 1. Drop every existing collection in database [EncoreDatabaseConfig.dbName].
  * 2. Re-setup the database after using [SetupDatabaseCommand].
  *
- * This is typically used to delete the dummy activities created from
- * [DummySetupCommand]. The subsequent setup action, does not re-setup
+ * This is typically used to delete the dummy contents created from
+ * [DummySetupCommand].
+ *
+ * Afterward, it will call database setup action. It does not re-setup
  * every collection of the server, such as the [ServerObjects] collection.
  * For full re-setup, restart the server instead.
  */
@@ -27,16 +29,18 @@ class ResetDatabaseCommand(private val mongoClient: MongoClient) : Command {
     override val id: String = "resetdb"
     override val name: String = "Reset DB"
     override val description: String = """
-    This command can be used to reset the database and re-setup it after.
-    
-    Actions:
-    1. Drop the existing database of [encore.EncoreDatabaseConfig.dbName].
-    2. Re-setup the database after using [SetupDatabaseCommand].
-    
-    This is typically used to delete the dummy activities created from
-    [DummySetupCommand]. The subsequent setup action, does not re-setup
-    every collection of the server, such as the [ServerObjects] collection.
-    For full re-setup, restart the server instead.
+       Command to reset database and re-setup it after.
+       
+       Actions:
+       1. Drop every existing collection in database [EncoreDatabaseConfig.dbName].
+       2. Re-setup the database after using [SetupDatabaseCommand].
+       
+       This is typically used to delete the dummy contents created from
+       [DummySetupCommand].
+       
+       Afterward, it will call database setup action. It does not re-setup
+       every collection of the server, such as the [ServerObjects] collection.
+       For full re-setup, restart the server instead.
     """.trimIndent()
     override val arguments: List<Argument> = emptyList()
 

@@ -6,6 +6,7 @@ import bloom.kpop.cafe.collection.Section
 import bloom.kpop.cafe.collection.Space
 import bootstrap.CodecRegistry
 import com.mongodb.kotlin.client.coroutine.MongoClient
+import encore.EncoreDatabaseConfig
 import encore.backstage.command.Command
 import encore.backstage.command.types.Argument
 import encore.backstage.command.types.ArgumentInputs
@@ -13,36 +14,31 @@ import encore.backstage.command.types.CommandResult
 import encore.utils.types.onFail
 import encore.utils.xml.XmlNode
 import encore.venue.Venue
+import kotlinx.coroutines.flow.toList
 import java.io.File
-import javax.xml.parsers.DocumentBuilderFactory
 
 /**
- * This command can be used to setup the database for Bloom.
+ * Command used to setup database for Bloom.
  *
  * The setup for database includes:
- * 1. Creating the database (uses [encore.EncoreDatabaseConfig.dbName]) if not already exist.
- * 2. Preparing two collections of `spaces` and `sections`.
+ * 1. Creating the database if not already exist (uses [EncoreDatabaseConfig.dbName]).
+ * 2. Preparing two collections of `spaces` and `sections` for cafe.
  *
- * This command will be ignored if both `spaces` and `sections` collection already exists.
- *
- * This command is typically used to re-setup the database for cafe compatibility
- * after the entire database is dropped.
+ * This command won't do anything if both `spaces` and `sections`
+ * collection already exists.
  */
 class SetupDatabaseCommand(private val mongoClient: MongoClient) : Command {
     override val id: String = "setupdb"
     override val name: String = "Setup DB"
     override val description: String = """
-    This command can be used to setup the database for Bloom.
-
-    The setup for database includes:
-    
-    1. Creating the database (uses [encore.EncoreDatabaseConfig.dbName]) if not already exist.
-    2. Preparing two collections of `spaces` and `sections`.
-    
-    This command will be ignored if both `spaces` and `sections` collection already exists.
-    
-    This command is typically used to re-setup the database for cafe compatibility
-    after the entire database is dropped.
+        Command used to setup database for Bloom.
+        
+        The setup for database includes:
+        1. Creating the database if not already exist (uses [EncoreDatabaseConfig.dbName]).
+        2. Preparing two collections of `spaces` and `sections` for cafe.
+        
+        This command won't do anything if both `spaces` and `sections`
+        collection already exists.
     """.trimIndent()
     override val arguments: List<Argument> = emptyList()
 
@@ -53,25 +49,29 @@ class SetupDatabaseCommand(private val mongoClient: MongoClient) : Command {
         val db = mongoClient.getDatabase(Venue.encore.database.dbName)
             .withCodecRegistry(CodecRegistry)
 
-        // setup spaces
-        val spaceFile = File("assets/init/spaces.xml").also {
-            if (!it.exists()) {
-                return CommandResult.ExecutionFailure("assets/spaces.xml does not exist")
-            }
-        }
-        val spaces = readSpacesXml(spaceFile)
         val spaceCollection = db.getCollection<Space>(RuntimeMongoCollections.spaces)
-        spaceCollection.insertMany(spaces)
-
-        // setup sections
-        val sectionFile = File("assets/init/sections.xml").also {
-            if (!it.exists()) {
-                return CommandResult.ExecutionFailure("assets/sections.xml does not exist")
+        if (spaceCollection.find().toList().isEmpty()) {
+            // setup spaces
+            val spaceFile = File("assets/init/spaces.xml").also {
+                if (!it.exists()) {
+                    return CommandResult.ExecutionFailure("assets/spaces.xml does not exist")
+                }
             }
+            val spaces = readSpacesXml(spaceFile)
+            spaceCollection.insertMany(spaces)
         }
-        val sections = readSectionsXml(sectionFile)
+
         val sectionCollection = db.getCollection<Section>(RuntimeMongoCollections.sections)
-        sectionCollection.insertMany(sections)
+        if (sectionCollection.find().toList().isEmpty()) {
+            // setup sections
+            val sectionFile = File("assets/init/sections.xml").also {
+                if (!it.exists()) {
+                    return CommandResult.ExecutionFailure("assets/sections.xml does not exist")
+                }
+            }
+            val sections = readSectionsXml(sectionFile)
+            sectionCollection.insertMany(sections)
+        }
 
         // refresh collection subunit
         serverContext.subunits.collection.refreshCollection()
@@ -79,8 +79,6 @@ class SetupDatabaseCommand(private val mongoClient: MongoClient) : Command {
 
         return CommandResult.Success("Inserted space and sections successfully")
     }
-
-    private val builder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
 
     private fun readSpacesXml(file: File): List<Space> {
         val spaces = XmlNode.fromFile(file)
