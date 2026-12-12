@@ -292,8 +292,8 @@
                   </div>
                 </li>
               </ul>
+              <p th:if="${#lists.isEmpty(data.topics)}">No posted texts available.</p>
             </div>
-            <p th:if="${#lists.isEmpty(data.topics)}">No posted texts available.</p>
           </div>
           <div th:replace="~{fragments/content-sidebar :: content-sidebar}"></div>
         </main>
