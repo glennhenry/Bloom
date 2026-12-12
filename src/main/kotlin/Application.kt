@@ -6,7 +6,7 @@ import bloom.core.context.RealContextFactory
 import bloom.core.context.ServerContext
 import bloom.core.definition.XmlDataSource
 import bloom.core.devtools.commands.*
-import bloom.core.devtools.dummy.DummySetupCommand
+import bloom.core.devtools.commands.DummyDatabaseCommand
 import bloom.core.mongo.RuntimeMongoCollections
 import bloom.core.web.SiteRoutes
 import bloom.core.web.fileRoutes
@@ -190,7 +190,7 @@ fun commandHandlers(fancam: OfficialFancam, serverContext: ServerContext, mongoc
         register(PeekEasyStorageCommand())
         register(ClearSessionCommand())
         // project
-        register(DummySetupCommand(db))
+        register(DummyDatabaseCommand(db))
         register(SetupDatabaseCommand(mongoc))
         register(ResetDatabaseCommand(mongoc))
         register(ClearWebSessionCommand())

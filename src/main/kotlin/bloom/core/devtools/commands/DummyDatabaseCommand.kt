@@ -1,52 +1,76 @@
-package bloom.core.devtools.dummy
+package bloom.core.devtools.commands
 
 import bloom.core.context.ServerContext
 import bloom.core.mongo.RuntimeMongoCollections
 import bloom.core.mongo.collection.UserAccount
 import bloom.internet.news.News
+import bloom.kpop.cafe.collection.LatestSectionPostInfo
+import bloom.kpop.cafe.collection.Section
+import bloom.kpop.cafe.collection.Space
 import bloom.kpop.cafe.likes.Likes
 import bloom.kpop.cafe.reply.Comment
 import bloom.kpop.cafe.reply.Reply
 import bloom.kpop.cafe.topic.LatestPostInfo
+import bloom.kpop.cafe.topic.PostInfoType
 import bloom.kpop.cafe.topic.Topic
 import bloom.profile.model.*
 import com.mongodb.kotlin.client.coroutine.MongoDatabase
+import encore.EncoreDatabaseConfig
 import encore.backstage.command.Command
 import encore.backstage.command.types.Argument
 import encore.backstage.command.types.ArgumentInputs
 import encore.backstage.command.types.CommandResult
 import encore.fancam.Fancam
+import encore.utils.types.onFail
 import encore.utils.xml.XmlNode
 import java.io.File
 
 /**
- * A command used to prepare dummy contents for the website.
+ * Command used to setup the website with a dummy database using dummy contents.
  *
- * For testing purposes, this command inserts dummy data into the database.
- * This includes accounts, topic posts, comments, replies, and other
- * activity around the website.
+ * Actions:
+ * 1. Drop every existing collection in the currently used database
+ *    [EncoreDatabaseConfig.dbName].
+ * 2. Setup the database by inserting dummy data.
+ *
+ * **Important: This command will reset your database!**
+ * If you want to keep the current database, back it up by changing
+ * the database name in `venue.xml`.
+ *
+ * To avoid duplicate unique ID and keys, it reset the database and restarts
+ * it from scratch.
+ *
+ * This is used for testing purpose to fill up the website with dummy data.
+ * It includes fake accounts, topics, replies, comments, and other
+ * activity in the website.
  *
  * The dummy data came from `assets/init` which may be generated
- * from `Tools.kt`, utilizing various DSL builder in `bloom.authoring`.
- *
- * Please ensure that the database is already set up
- * using the command 'Setup DB'.
+ * from `Tools.kt`, utilizing various DSL builder in `bloom.authoring` packaage.
  */
-class DummySetupCommand(private val db: MongoDatabase) : Command {
+class DummyDatabaseCommand(private val db: MongoDatabase) : Command {
     override val id: String = "dummy-setup"
     override val name: String = "Dummy setup"
     override val description: String = """
-       A command used to prepare dummy contents for the website.
-
-       For testing purposes, this command inserts dummy data into the database.
-       This includes accounts, topic posts, comments, replies, and other
-       activity around the website.
-
-       The dummy data came from `assets/init` which may be generated
-       from `Tools.kt`, utilizing various DSL builder in `bloom.authoring`.
-
-       Please ensure that the database is already set up
-       using the command 'Setup DB'.
+        Command used to setup the website with a dummy database using dummy contents.
+        
+        Actions:
+        1. Drop every existing collection in the currently used database
+           [EncoreDatabaseConfig.dbName].
+        2. Setup the database by inserting dummy data.
+        
+        **Important: This command will reset your database!**
+        If you want to keep the current database, back it up by changing
+        the database name in `venue.xml`.
+        
+        To avoid duplicate unique ID and keys, it reset the database and restarts
+        it from scratch.
+        
+        This is used for testing purpose to fill up the website with dummy data.
+        It includes fake accounts, topics, replies, comments, and other
+        activity in the website.
+        
+        The dummy data came from `assets/init` which may be generated
+        from `Tools.kt`, utilizing various DSL builder in `bloom.authoring` packaage.
     """.trimIndent()
     override val arguments: List<Argument> = emptyList()
 
@@ -54,8 +78,23 @@ class DummySetupCommand(private val db: MongoDatabase) : Command {
         serverContext: ServerContext,
         args: ArgumentInputs
     ): CommandResult {
+        db.drop()
+        serverContext.subunits.websiteSession.clearAllSessions()
+
         insertAccounts()
-        insertCafe()
+
+        insertSpaces()
+
+        // insert cafe, then update section's latest post
+        val [topics, replies] = insertCafe()
+        val sections = readSections()
+        val updatedSections = updateSections(topics, replies, sections)
+        insertSections(updatedSections)
+
+        // refresh collection subunit
+        serverContext.subunits.collection.refreshCollection()
+            .onFail { error("Error during call to CollectionSubunit.refreshCollection") }
+
         insertNews()
 
         Fancam.info { "Dummy setup completed." }
@@ -123,7 +162,7 @@ class DummySetupCommand(private val db: MongoDatabase) : Command {
             .insertMany(profiles)
     }
 
-    private suspend fun insertCafe() {
+    private suspend fun insertCafe(): Pair<List<Topic>, List<Reply>> {
         val cafeXml = XmlNode.fromFile(File("assets/init/cafe.xml"))
 
         val topics = mutableListOf<Topic>()
@@ -220,6 +259,109 @@ class DummySetupCommand(private val db: MongoDatabase) : Command {
             .insertMany(replies)
         db.getCollection<Likes>(RuntimeMongoCollections.likes)
             .insertMany(likes)
+
+        return topics to replies
+    }
+
+    private suspend fun insertSpaces() {
+        val spaceFile = File("assets/init/spaces.xml")
+
+        val spaces = XmlNode.fromFile(spaceFile)
+        val result = mutableListOf<Space>()
+
+        for (space in spaces.children()) {
+            result.add(
+                Space(
+                    id = space.attr("id"),
+                    name = space.value(),
+                    order = space.attr("order").toInt()
+                )
+            )
+        }
+
+        db.getCollection<Space>(RuntimeMongoCollections.spaces)
+            .insertMany(result)
+    }
+
+    private fun readSections(): List<Section> {
+        val sectionFile = File("assets/init/sections.xml")
+
+        val sections = XmlNode.fromFile(sectionFile)
+        val result = mutableListOf<Section>()
+
+        for (section in sections.children()) {
+            result.add(
+                Section(
+                    id = section.attr("id"),
+                    spaceId = section.attr("spaceId"),
+                    name = section["name"].value(),
+                    description = section["description"].value(),
+                    order = section.attr("order").toInt(),
+                    topicCounts = 0,
+                    latestPost = null
+                )
+            )
+        }
+
+        return result
+    }
+
+    private fun updateSections(
+        topics: List<Topic>,
+        replies: List<Reply>,
+        sections: List<Section>
+    ): List<Section> {
+        // Count topics per section
+        val topicCounts = topics.groupingBy { it.sectionId }
+            .eachCount()
+
+        // Map topic ID to its section ID for reply's section lookup
+        val topicSectionMap = topics.associate { it.topicId to it.sectionId }
+
+        val latestPosts = mutableMapOf<String, LatestSectionPostInfo>()
+
+        // Find latest post per section (topics)
+        topics.forEach { topic ->
+            val current = latestPosts[topic.sectionId]
+
+            if (current == null || topic.postedDate > current.postedDate) {
+                latestPosts[topic.sectionId] = LatestSectionPostInfo(
+                    postType = PostInfoType.Topic,
+                    topicId = topic.topicId,
+                    replyId = null,
+                    authorId = topic.authorId,
+                    postedDate = topic.postedDate
+                )
+            }
+        }
+
+        // Find latest post per section (replies)
+        replies.forEach { reply ->
+            val sectionId = topicSectionMap[reply.topicId] ?: return@forEach
+            val current = latestPosts[sectionId]
+
+            if (current == null || reply.postedDate > current.postedDate) {
+                latestPosts[sectionId] = LatestSectionPostInfo(
+                    postType = PostInfoType.Reply,
+                    topicId = reply.topicId,
+                    replyId = reply.replyId,
+                    authorId = reply.authorId,
+                    postedDate = reply.postedDate
+                )
+            }
+        }
+
+        return sections.map { section ->
+            section.copy(
+                topicCounts = topicCounts[section.id] ?: 0,
+                latestPost = latestPosts[section.id]
+            )
+        }
+    }
+
+    private suspend fun insertSections(sections: List<Section>) {
+        db.getCollection<Section>(RuntimeMongoCollections.sections)
+            .insertMany(sections)
     }
 
     private suspend fun insertNews() {
